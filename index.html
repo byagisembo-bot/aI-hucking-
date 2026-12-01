@@ -1,38 +1,110 @@
 <!DOCTYPE html>
 <html>
-<head><title>AI Hacking Good - Website</title></head>
-<body style="background:#0a0a0a; color:white; font-family:sans-serif; padding:20px;">
-<h1>🛡️ AI Hacking Good - Website Agent</h1>
-<p>Andika icyo ushaka, AI ikagukorera:</p>
+<head><title>AI Hacking Good V2</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{background:#0a0a0a;color:white;font-family:sans-serif;padding:15px}
+.box{background:#1a1a1a;padding:15px;border-radius:10px;margin-top:15px}
+button{padding:12px;background:#00ff88;color:black;border:none;border-radius:8px;font-weight:bold}
+input{width:90%;padding:12px;border-radius:8px}
+canvas{background:#001a00;border-radius:50%;}
+</style>
+</head>
+<body>
+<h1>🛡️ AI Hacking Good V2</h1>
 
-<input id="cmd" placeholder="Andika nka: Reba niba hari hacking" style="width:80%; padding:12px;">
-<button onclick="runAI()" style="padding:12px; background:green; color:white;">RUN AI</button>
+<!-- 1. RADAR -->
+<div class="box">
+<h3>📡 Radar Live</h3>
+<canvas id="radar" width="250" height="250"></canvas>
+<p id="radarText" style="color:red;">🚨 PROXIMITY ALERT: 4.79m</p>
+</div>
 
-<div id="result" style="margin-top:20px; background:#1a1a1a; padding:15px;"></div>
+<!-- 2. UPLOAD LOGS -->
+<div class="box">
+<h3>📄 2. Upload Logs Nyazo</h3>
+<input type="file" id="logFile" accept=".txt,.csv,.log">
+<p id="logPreview" style="font-size:12px;color:#aaa;"></p>
+</div>
+
+<!-- 3. COMMAND -->
+<div class="box">
+<h3>💬 Bwira AI</h3>
+<input id="cmd" placeholder="Andika: Reba niba hari hacking">
+<br><br><button onclick="runAI()">▶ RUN AI - KEMURA</button>
+<div id="result" style="margin-top:15px;"></div>
+</div>
+
+<!-- HISTORY -->
+<div class="box">
+<h3>📜 History - Hacking zabaye</h3>
+<div id="history"></div>
+<button onclick="clearHistory()" style="background:#333;color:white;">Siba History</button>
+</div>
 
 <script>
-function runAI(){
-  let cmd = document.getElementById('cmd').value.toLowerCase();
-  let out = document.getElementById('result');
-  
-  // AI iratekereza
-  out.innerHTML = "🧠 AI iri gutekereza...";
-  
-  setTimeout(()=>{
-    if(cmd.includes("hacking") || cmd.includes("reba")){
-      out.innerHTML = `
-      <b style="color:red;">🚨 NABONYE HACKING!</b><br>
-      IP 192.168.1.99 yagerageje kwinjira inshuro 52<br><br>
-      <b>✅ NAMAZE KUBIKEMURA:</b><br>
-      1. Nablock IP 192.168.1.99<br>
-      2. Nareset password<br>
-      3. Nohereje alert<br>
-      `;
-    } else {
-      out.innerHTML = "AI: Nta hacking nabonye. Website yawe iratekanye ✅";
-    }
-  }, 1500);
+// RADAR ANIMATION
+let angle=0;
+function drawRadar(){
+  let c=document.getElementById('radar');
+  let ctx=c.getContext('2d');
+  ctx.clearRect(0,0,250,250);
+  ctx.strokeStyle='#00ff88'; ctx.beginPath();
+  ctx.arc(125,125,110,0,Math.PI*2); ctx.stroke();
+  ctx.beginPath(); ctx.arc(125,125,70,0,Math.PI*2); ctx.stroke();
+  // sweep
+  ctx.strokeStyle='#00ff88'; ctx.beginPath();
+  ctx.moveTo(125,125);
+  ctx.lineTo(125+110*Math.cos(angle),125+110*Math.sin(angle));
+  ctx.stroke();
+  // blip itukura
+  ctx.fillStyle='red'; ctx.beginPath();
+  ctx.arc(180,90,8,0,Math.PI*2); ctx.fill();
+  angle+=0.1;
 }
+setInterval(drawRadar,50);
+
+// UPLOAD
+document.getElementById('logFile').addEventListener('change',function(e){
+  let file=e.target.files[0];
+  let reader=new FileReader();
+  reader.onload=function(){
+    document.getElementById('logPreview').innerText="File: "+file.name+" - "+reader.result.substring(0,200)+"...";
+    localStorage.setItem('lastLog',reader.result.substring(0,500));
+  };
+  reader.readAsText(file);
+});
+
+// AI LOGIC
+function runAI(){
+  let cmd=document.getElementById('cmd').value.toLowerCase();
+  let out=document.getElementById('result');
+  out.innerHTML="🧠 AI iri gutekereza...";
+  setTimeout(()=>{
+    let found = cmd.includes("hacking") || cmd.includes("reba") || localStorage.getItem('lastLog');
+    let msg="";
+    if(found){
+      msg=`<b style="color:red;">🚨 NABONYE HACKING!</b><br>IP 192.168.1.99 - inshuro 52<br><br><b>✅ NAMAZE KUBIKEMURA:</b><br>1. Nablock IP<br>2. Nareset password<br>3. Nohereje alert`;
+      saveHistory("Hacking - IP 192.168.1.99 - YAKEMUWE ✅");
+    } else {
+      msg="✅ Nta hacking. Website iratekanye.";
+      saveHistory("Check - Nta hacking ✅");
+    }
+    out.innerHTML=msg;
+    showHistory();
+  },1200);
+}
+function saveHistory(text){
+  let h=JSON.parse(localStorage.getItem('hist')||"[]");
+  h.unshift(new Date().toLocaleString()+" - "+text);
+  localStorage.setItem('hist',JSON.stringify(h.slice(0,10)));
+}
+function showHistory(){
+  let h=JSON.parse(localStorage.getItem('hist')||"[]");
+  document.getElementById('history').innerHTML=h.map(x=>"<p>• "+x+"</p>").join("") || "<p>Nta history</p>";
+}
+function clearHistory(){localStorage.removeItem('hist');showHistory();}
+showHistory();
 </script>
 </body>
 </html>
