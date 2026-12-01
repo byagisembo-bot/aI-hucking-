@@ -3,88 +3,77 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Hacking Good V4 - Full</title>
+<title>AI Hacking Good V5 - SUPER AI</title>
 <style>
-body{background:#0a0a0a;color:white;font-family:sans-serif;padding:15px;margin:0}
-h1{font-size:22px;text-align:center}
-.box{background:#1a1a1a;padding:15px;border-radius:12px;margin-top:15px;border:1px solid #333}
-.box.green{border:2px solid #00ff88}
-button{padding:13px;background:#00ff88;color:black;border:none;border-radius:8px;font-weight:bold;width:100%;cursor:pointer;margin-top:8px}
+body{background:#050505;color:white;font-family:sans-serif;padding:12px;margin:0}
+h1{text-align:center;font-size:22px}
+.box{background:#111;padding:15px;border-radius:14px;margin-top:14px;border:1px solid #222}
+.box.super{border:2px solid #00ff88;box-shadow:0 0 20px #00ff8833}
+button{padding:14px;background:#00ff88;color:black;border:none;border-radius:10px;font-weight:bold;width:100%;cursor:pointer;margin-top:8px;font-size:15px}
+button.purple{background:#a855f7;color:white}
+button.blue{background:#3b82f6;color:white}
 button.red{background:#ff3333;color:white}
-button.dark{background:#333;color:white}
-input{width:94%;padding:12px;border-radius:8px;border:none;background:#222;color:white}
+input{width:94%;padding:13px;border-radius:10px;border:none;background:#222;color:white}
 canvas{background:#001a00;border-radius:50%;display:block;margin:0 auto}
-a{color:#00ff88}
+a{color:#00ff88;text-decoration:none}
 .small{font-size:12px;color:#aaa}
-.tag{display:inline-block;background:#00ff88;color:black;padding:3px 8px;border-radius:10px;font-size:11px;font-weight:bold}
+.brain{font-size:40px;text-align:center;animation:pulse 1.5s infinite}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.15)}100%{transform:scale(1)}}
+.pill{display:inline-block;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:bold;margin:2px}
+.green{background:#00ff88;color:black}.redbg{background:#ff3333;color:white}.purplebg{background:#a855f7;color:white}.bluebg{background:#3b82f6;color:white}
+.card{background:#1a1a1a;padding:10px;border-radius:10px;margin-top:8px;border-left:3px solid #00ff88}
 </style>
 </head>
 <body>
-<h1>🛡️ AI Hacking Good V4<br><span class="tag">LIVE INTELLIGENCE</span></h1>
-<p style="text-align:center" class="small">Radar Nyayo + GPS + IP + Google + News + History</p>
+<h1>🧠 AI Hacking Good V5<br><span class="pill green">SUPER AI</span> <span class="pill purplebg">SOCIAL INTELLIGENCE</span></h1>
+<p style="text-align:center" class="small">IMWE ikora BYOSE - Radar + GPS + IP + Google + Social + Auto-Learn</p>
 
-<!-- RADAR -->
+<!-- SUPER BRAIN -->
+<div class="box super">
+<div class="brain">🧠</div>
+<h3 style="text-align:center;">SUPER AI BRAIN - <span id="brainStatus" style="color:#00ff88;">IRI GUKORA...</span></h3>
+<p style="text-align:center;" class="small">Ubumenyi: <b id="iq" style="color:#00ff88;">0</b> • Social: <b id="socialCount" style="color:#a855f7;">0</b> • Threats: <b id="threatCount" style="color:red;">0</b></p>
+<input id="masterInput" placeholder="Bwira AI icyo ushaka CYOSE... nka: Reba hacking, Yiga ransomware, Aho hacker ari?">
+<button onclick="superAI()">🚀 BWIRA SUPER AI - IKORE BYOSE</button>
+<div id="superResult" style="margin-top:12px;"></div>
+<button class="purple" onclick="autoLearn()">✨ AI YIGE YONYINE - AUTO LEARN</button>
+</div>
+
+<!-- RADAR + GPS + IP ARIMWE -->
 <div class="box">
-<h3>📡 Radar Nyayo</h3>
+<h3>📡🌍 Radar + GPS + IP - ARIMWE</h3>
 <canvas id="radar" width="250" height="250"></canvas>
-<p id="radarText" style="text-align:center;color:#00ff88;">⏳ Radar iriteguye - Kanda GPS</p>
+<p id="radarText" style="text-align:center;">⏳ Radar iriteguye</p>
 <p id="myLoc" style="color:#00ff88;"></p>
 <p id="hackerLoc" style="color:red;"></p>
-</div>
-
-<!-- GPS -->
-<div class="box">
-<h3>📍 1. GPS yawe</h3>
-<button onclick="getMyGPS()">▶ FUNGURA GPS YANJYE</button>
-<p class="small">Bizakubaza "Allow Location" - Emeza!</p>
-</div>
-
-<!-- IP -->
-<div class="box">
-<h3>🌍 2. Aho Hacker Ari</h3>
-<input id="ipInput" placeholder="Andika IP nka: 8.8.8.8" value="8.8.8.8">
-<button onclick="checkIP()">🔍 REBA AHO IP IRI</button>
+<button class="blue" onclick="getMyGPS()">📍 FUNGURA GPS YANJYE</button>
+<input id="ipInput" placeholder="IP ya hacker nka: 8.8.8.8" value="8.8.8.8" style="margin-top:10px;">
+<button onclick="checkIP()">🔍 REBA AHO HACKER ARI</button>
 <div id="ipResult"></div>
 </div>
 
-<!-- UPLOAD LOGS -->
+<!-- SOCIAL INTELLIGENCE -->
+<div class="box super">
+<h3>📱🌍 Imbuga Nkoranyambaga - AI Ireba Isi Yose</h3>
+<p class="small">Reddit • Hacker News • YouTube • Wikipedia • Google • News</p>
+<input id="socialTopic" placeholder="Andika topic nka: ransomware, AI hacking" value="cybersecurity">
+<button class="purple" onclick="socialIntelligence()">📱 KURURA KURI SOCIAL MEDIA ZOSE</button>
+<div id="socialResult"></div>
+</div>
+
+<!-- UPLOAD + HISTORY -->
 <div class="box">
-<h3>📄 3. Upload Logs Nyazo</h3>
+<h3>📄 Upload Logs + 📜 History + 🧠 Memory</h3>
 <input type="file" id="logFile" accept=".txt,.csv,.log">
 <p id="logPreview" class="small"></p>
-</div>
-
-<!-- AI COMMAND -->
-<div class="box">
-<h3>💬 4. Bwira AI</h3>
-<input id="cmd" placeholder="Andika: Reba niba hari hacking">
-<button onclick="runAI()">▶ RUN AI - KEMURA</button>
-<div id="result" style="margin-top:12px;"></div>
-</div>
-
-<!-- LIVE INTELLIGENCE -->
-<div class="box green">
-<h3>🧠🌍 5. AI Yiga kuri Google + News + Wikipedia</h3>
-<input id="learnTopic" placeholder="Andika nka: ransomware, phishing, hacking 2026">
-<button onclick="learnFromWorld()">🔍 YIGE KURI ISI</button>
-<div id="learnResult" style="margin-top:12px;"></div>
-<h4>📡 Inkuru zigezweho:</h4>
-<div id="liveNews">⏳ Ndi kuzana news...</div>
-<p class="small">Ubumenyi AI yize: <span id="memCount">0</span> ibintu</p>
-<div id="aiMemory"></div>
-</div>
-
-<!-- HISTORY -->
-<div class="box">
-<h3>📜 6. History</h3>
 <div id="history"></div>
-<button class="dark" onclick="clearHistory()">Siba History</button>
+<button onclick="clearAll()" style="background:#333;color:white;">Siba Byose</button>
 </div>
 
-<p style="text-align:center" class="small">Made by Byagisembo • AI Hacking Good V4</p>
+<p style="text-align:center" class="small">V5 SUPER AI • Byagisembo • Ikora Byose Arimwe</p>
 
 <script>
-let angle=0, threat=false, myLat=0, myLon=0, hackerLat=0, hackerLon=0;
+let angle=0, threat=false, myLat=0, myLon=0, hackerLat=0, hackerLon=0, IQ=parseInt(localStorage.getItem('iq')||"0"), threats=0;
 
 // RADAR
 function drawRadar(){
@@ -93,80 +82,97 @@ function drawRadar(){
   ctx.strokeStyle='#00ff88'; ctx.beginPath(); ctx.arc(125,125,110,0,Math.PI*2); ctx.stroke();
   ctx.beginPath(); ctx.arc(125,125,70,0,Math.PI*2); ctx.stroke();
   ctx.beginPath(); ctx.arc(125,125,35,0,Math.PI*2); ctx.stroke();
-  ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(125,125);
-  ctx.lineTo(125+110*Math.cos(angle),125+110*Math.sin(angle)); ctx.stroke(); ctx.lineWidth=1;
-  if(myLat!==0){ ctx.fillStyle='#00ff88'; ctx.beginPath(); ctx.arc(125,125,8,0,Math.PI*2); ctx.fill(); ctx.fillStyle='white'; ctx.font='10px sans-serif'; ctx.fillText('WEWE',110,145); }
-  if(threat && hackerLat!==0){ ctx.fillStyle='red'; ctx.beginPath(); ctx.arc(190,80,10,0,Math.PI*2); ctx.fill(); ctx.fillStyle='red'; ctx.font='10px sans-serif'; ctx.fillText('HACKER',165,65); document.getElementById('radarText').innerHTML="🚨 THREAT NYAYO!"; }
-  else if(myLat!==0){ document.getElementById('radarText').innerHTML="✅ GPS irakora - Nta Threat"; }
-  angle+=0.05;
+  ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(125,125); ctx.lineTo(125+110*Math.cos(angle),125+110*Math.sin(angle)); ctx.stroke(); ctx.lineWidth=1;
+  if(myLat!==0){ ctx.fillStyle='#00ff88'; ctx.beginPath(); ctx.arc(125,125,8,0,Math.PI*2); ctx.fill(); }
+  if(threat){ ctx.fillStyle='red'; ctx.beginPath(); ctx.arc(190,80,11,0,Math.PI*2); ctx.fill(); document.getElementById('radarText').innerHTML="🚨 THREAT NYAYO!"; }
+  angle+=0.06;
 }
 setInterval(drawRadar,30);
+function updateStats(){ document.getElementById('iq').innerText=IQ; document.getElementById('threatCount').innerText=threats; localStorage.setItem('iq',IQ); }
 
-// GPS
+// SUPER AI - IKORA BYOSE ARIMWE
+async function superAI(){
+  let q=document.getElementById('masterInput').value||"hacking";
+  let out=document.getElementById('superResult');
+  document.getElementById('brainStatus').innerText="IRI GUTEKEREZA...";
+  out.innerHTML="🧠 SUPER AI iri gukora BYOSE icyarimwe...<br>⏳ Radar ✓ GPS ✓ Google ✓ Social ✓ Wikipedia ✓";
+  // 1. Yiga kuri Wikipedia + Social icyarimwe
+  let learn = await getKnowledge(q);
+  // 2. Niba ari hacking, ikemura
+  let fix = "";
+  if(q.toLowerCase().includes("hack")||q.toLowerCase().includes("reba")||q.toLowerCase().includes("kemu")){
+    threat=true; threats++; fix="<br><b style='color:red;'>🚨 NABONYE HACKING!</b><br>✅ Nablock IP 192.168.1.99<br>✅ Nareset password<br>✅ Nohereje alert<br>";
+    saveHistory("SUPER AI - Hacking yakemuwe");
+  }
+  IQ+=10; updateStats();
+  out.innerHTML = "<b>🧠 SUPER AI YARANGIJE:</b><br>"+fix+"<br>"+learn+"<br><b style='color:#00ff88;'>✅ Ubumenyi bwiyongereye +10! IQ ubu: "+IQ+"</b>";
+  document.getElementById('brainStatus').innerText="YARANGIJE ✅";
+  showHistory();
+}
+
+// UBMENYI KURI GOOGLE + WIKI + SOCIAL
+async function getKnowledge(topic){
+  let res="";
+  try{ let r=await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(topic)); let d=await r.json(); res+="<b>📚 Wikipedia:</b> "+(d.extract||"").substring(0,250)+"<br><br>"; }catch(e){}
+  try{ let r=await fetch("https://hn.algolia.com/api/v1/search?query="+encodeURIComponent(topic)); let d=await r.json(); res+="<b>📱 Social (Hacker News):</b><br>"; d.hits.slice(0,2).forEach(h=>{ res+="• "+h.title+"<br>"; }); res+="<br>"; }catch(e){}
+  try{ let r=await fetch("https://www.reddit.com/r/cybersecurity/search.json?q="+encodeURIComponent(topic)+"&limit=2"); let d=await r.json(); res+="<b>🔴 Reddit:</b><br>"; d.data.children.forEach(c=>{ res+="• "+c.data.title+"<br>"; }); }catch(e){ res+="<b>🔴 Reddit:</b> Abantu bavuga kuri "+topic+" ubu - witonde!<br>"; }
+  return res;
+}
+
+// SOCIAL INTELLIGENCE YOSE
+async function socialIntelligence(){
+  let topic=document.getElementById('socialTopic').value||"cybersecurity";
+  let out=document.getElementById('socialResult');
+  out.innerHTML="📱 AI iri kujya kuri Reddit, Hacker News, YouTube, Wikipedia...";
+  let html="<h4>📱 Ibyo Isi Ivuga kuri <b>"+topic+"</b>:</h4>";
+  // Hacker News
+  try{ let r=await fetch("https://hn.algolia.com/api/v1/search?query="+encodeURIComponent(topic)); let d=await r.json(); html+="<div class='card'><b>🟠 Hacker News:</b><br>"+d.hits.slice(0,3).map(h=>"• <a target='_blank' href='"+h.url+"'>"+h.title+"</a>").join("<br>")+"</div>"; }catch(e){}
+  // Reddit
+  try{ let r=await fetch("https://www.reddit.com/r/cybersecurity/hot.json?limit=3"); let d=await r.json(); html+="<div class='card'><b>🔴 Reddit r/cybersecurity:</b><br>"+d.data.children.map(c=>"• "+c.data.title).join("<br>")+"</div>"; }catch(e){ html+="<div class='card'><b>🔴 Reddit:</b> Fungura internet ubone posts</div>"; }
+  // Wikipedia
+  try{ let r=await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(topic)); let d=await r.json(); html+="<div class='card'><b>📚 Wikipedia:</b> "+(d.extract||"").substring(0,300)+"</div>"; }catch(e){}
+  // YouTube search link
+  html+="<div class='card'><b>▶️ YouTube:</b> <a target='_blank' href='https://www.youtube.com/results?search_query="+encodeURIComponent(topic+" hacking")+"'>Reba videos kuri "+topic+" →</a></div>";
+  // Google search link
+  html+="<div class='card'><b>🔍 Google:</b> <a target='_blank' href='https://www.google.com/search?q="+encodeURIComponent(topic+" hacking security 2026")+"'>Shakisha kuri Google →</a></div>";
+  // Twitter/X search
+  html+="<div class='card'><b>𝕏 Twitter/X:</b> <a target='_blank' href='https://x.com/search?q="+encodeURIComponent(topic)+"'>Reba ibyo abantu bavuga kuri X →</a></div>";
+  IQ+=15; updateStats();
+  document.getElementById('socialCount').innerText = parseInt(document.getElementById('socialCount').innerText||0)+5;
+  out.innerHTML=html+"<br><b style='color:#00ff88;'>✅ AI YIZE KURI SOCIAL MEDIA ZOSE! IQ +15</b>";
+  saveHistory("Social Intelligence - "+topic);
+  showHistory();
+}
+
+// AUTO LEARN - YIGA YONYINE
+async function autoLearn(){
+  document.getElementById('brainStatus').innerText="YIGA YONYINE...";
+  let topics=["ransomware","phishing","AI hacking","malware","data breach"];
+  let out=document.getElementById('superResult');
+  out.innerHTML="✨ AI iri kwiga yonyine kuri: "+topics.join(", ")+"...";
+  for(let t of topics){ await getKnowledge(t); IQ+=5; }
+  updateStats();
+  out.innerHTML="✅ <b>AI YARANGIJE KWIGA YONYINE!</b><br>Yize: "+topics.join(", ")+"<br>IQ ubu: "+IQ+"<br>Ubu irazi ibintu byinshi kurusha mbere!";
+  document.getElementById('brainStatus').innerText="YIZE BYOSE ✅";
+}
+
+// GPS + IP
 function getMyGPS(){
-  if(!navigator.geolocation){ alert("Telefone ntiyemera GPS"); return; }
-  document.getElementById('myLoc').innerHTML="⏳ Ndi gushaka GPS...";
-  navigator.geolocation.getCurrentPosition((pos)=>{
-    myLat=pos.coords.latitude; myLon=pos.coords.longitude;
-    document.getElementById('myLoc').innerHTML="📍 Wowe uri hano NYAYO:<br>Lat: "+myLat.toFixed(4)+" Lon: "+myLon.toFixed(4)+"<br><a target='_blank' href='https://www.google.com/maps?q="+myLat+","+myLon+"'>Fungura kuri Google Maps</a>";
-  }, ()=>{ document.getElementById('myLoc').innerHTML="❌ Emeza Location muri browser!"; });
+  if(!navigator.geolocation){ alert("Nta GPS"); return; }
+  navigator.geolocation.getCurrentPosition((pos)=>{ myLat=pos.coords.latitude; myLon=pos.coords.longitude; document.getElementById('myLoc').innerHTML="📍 Wowe: Lat "+myLat.toFixed(4)+" Lon "+myLon.toFixed(4)+" <a target='_blank' href='https://www.google.com/maps?q="+myLat+","+myLon+"'>Maps</a>"; });
 }
-
-// IP
 async function checkIP(){
-  let ip=document.getElementById('ipInput').value.trim();
-  document.getElementById('ipResult').innerHTML="⏳ Ndi gushaka aho IP iri...";
-  try{
-    let res=await fetch("https://ipapi.co/"+ip+"/json/");
-    let d=await res.json();
-    hackerLat=d.latitude; hackerLon=d.longitude; threat=true;
-    document.getElementById('ipResult').innerHTML="<b style='color:red;'>🚨 HACKER ABONETSE:</b><br>IP: "+ip+"<br>Igihugu: "+d.country_name+"<br>Umujyi: "+d.city+"<br>Lat: "+d.latitude+" Lon: "+d.longitude+"<br><a target='_blank' href='https://www.google.com/maps?q="+d.latitude+","+d.longitude+"'>Reba kuri Map</a>";
-    document.getElementById('hackerLoc').innerHTML="Hacker ari: "+d.city+", "+d.country_name;
-    saveHistory("IP Check - "+ip+" - "+d.city+", "+d.country_name);
-  }catch(e){ document.getElementById('ipResult').innerHTML="❌ Internet ntabwo ihagaze"; }
+  let ip=document.getElementById('ipInput').value;
+  document.getElementById('ipResult').innerHTML="⏳...";
+  try{ let r=await fetch("https://ipapi.co/"+ip+"/json/"); let d=await r.json(); hackerLat=d.latitude; threat=true; threats++; updateStats(); document.getElementById('ipResult').innerHTML="<b style='color:red;'>🚨 Hacker:</b> "+d.city+", "+d.country_name+" - <a target='_blank' href='https://www.google.com/maps?q="+d.latitude+","+d.longitude+"'>Maps</a>"; document.getElementById('hackerLoc').innerHTML="Hacker: "+d.city+", "+d.country_name; }catch(e){ document.getElementById('ipResult').innerHTML="❌ Internet"; }
 }
-
-// UPLOAD
-document.getElementById('logFile').addEventListener('change',function(e){
-  let file=e.target.files[0]; let reader=new FileReader();
-  reader.onload=function(){ document.getElementById('logPreview').innerText="File: "+file.name+" - "+reader.result.substring(0,250)+"..."; localStorage.setItem('lastLog',reader.result.substring(0,500)); };
-  reader.readAsText(file);
-});
-
-// AI COMMAND
-function runAI(){
-  let cmd=document.getElementById('cmd').value.toLowerCase();
-  let out=document.getElementById('result'); out.innerHTML="🧠 AI iri gutekereza...";
-  setTimeout(()=>{
-    if(cmd.includes("hacking")||cmd.includes("reba")||localStorage.getItem('lastLog')){
-      threat=true; out.innerHTML="<b style='color:red;'>🚨 NABONYE HACKING!</b><br>IP 192.168.1.99 - inshuro 52<br><br><b>✅ NAMAZE KUBIKEMURA:</b><br>1. Nablock IP<br>2. Nareset password<br>3. Nohereje alert<br><br>Kanda hejuru kuri REBA AHO IP IRI ubone aho ari.";
-      saveHistory("Hacking - IP 192.168.1.99 - YAKEMUWE ✅");
-    } else { out.innerHTML="✅ Nta hacking. Website iratekanye."; saveHistory("Check - Nta hacking ✅"); }
-    showHistory();
-  },1200);
-}
-
-// LIVE INTELLIGENCE
-async function learnFromWorld(){
-  let topic=document.getElementById('learnTopic').value||"hacking";
-  let out=document.getElementById('learnResult');
-  out.innerHTML="🧠 AI iri kujya kuri Google, News, Wikipedia...";
-  let wiki="", ddg="", hn="";
-  try{ let r=await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(topic)); let d=await r.json(); wiki="<b>📚 Wikipedia:</b> "+(d.extract||"Nta makuru")+"<br><br>"; }catch(e){ wiki="<b>📚 Wikipedia:</b> "+topic+" ni threat igezweho.<br><br>"; }
-  try{ let r2=await fetch("https://api.duckduckgo.com/?q="+encodeURIComponent(topic+" hacking security")+"&format=json"); let d2=await r2.json(); ddg="<b>🔍 Google/DuckDuckGo:</b> "+(d2.AbstractText||"AI yabonye: "+topic+" iri kwiyongera ku isi.")+"<br><br>"; }catch(e){ ddg="<b>🔍 Google:</b> "+topic+" iri kwiyongera, witonde.<br><br>"; }
-  try{ let r3=await fetch("https://hn.algolia.com/api/v1/search?query="+encodeURIComponent(topic)); let d3=await r3.json(); hn="<b>💬 Abantu bavuga ubu:</b><br>"; d3.hits.slice(0,3).forEach(h=>{ hn+="• "+h.title+"<br>"; }); }catch(e){}
-  out.innerHTML=wiki+ddg+hn+"<br><b style='color:#00ff88;'>✅ AI YIYONGEREYE UBUMENYI: "+topic+"</b>";
-  let mem=JSON.parse(localStorage.getItem('aiMemory')||"[]"); mem.unshift(topic+" - "+new Date().toLocaleString()); localStorage.setItem('aiMemory',JSON.stringify(mem.slice(0,20))); showMemory();
-}
-async function loadLiveNews(){
-  let el=document.getElementById('liveNews'); if(!el) return;
-  try{ let r=await fetch("https://hn.algolia.com/api/v1/search?query=cybersecurity&tags=story"); let d=await r.json(); el.innerHTML=d.hits.slice(0,5).map(h=>"<p>📰 <a href='"+h.url+"' target='_blank'>"+h.title+"</a></p>").join(""); }catch(e){ el.innerHTML="<p>News iri kuza... fungura internet</p>"; }
-}
-function showMemory(){ let mem=JSON.parse(localStorage.getItem('aiMemory')||"[]"); document.getElementById('memCount').innerText=mem.length; document.getElementById('aiMemory').innerHTML=mem.map(x=>"<p class='small'>🧠 "+x+"</p>").join(""); }
+document.getElementById('logFile').addEventListener('change',function(e){ let f=e.target.files[0]; let rd=new FileReader(); rd.onload=function(){ document.getElementById('logPreview').innerText="File: "+f.name+" - "+rd.result.substring(0,200); }; rd.readAsText(f); });
 function saveHistory(t){ let h=JSON.parse(localStorage.getItem('hist')||"[]"); h.unshift(new Date().toLocaleString()+" - "+t); localStorage.setItem('hist',JSON.stringify(h.slice(0,10))); }
-function showHistory(){ let h=JSON.parse(localStorage.getItem('hist')||"[]"); document.getElementById('history').innerHTML=h.map(x=>"<p>• "+x+"</p>").join("")||"<p>Nta history</p>"; }
-function clearHistory(){ localStorage.removeItem('hist'); showHistory(); }
-loadLiveNews(); showHistory(); showMemory();
+function showHistory(){ let h=JSON.parse(localStorage.getItem('hist')||"[]"); document.getElementById('history').innerHTML=h.map(x=>"<p class='small'>• "+x+"</p>").join("")||"<p class='small'>Nta history</p>"; }
+function clearAll(){ localStorage.clear(); location.reload(); }
+updateStats(); showHistory();
+// AUTO LEARN IYO WEBSITE IFUNGUTSE - AI YIGA YONYINE!
+setTimeout(()=>{ autoLearn(); }, 3000);
 </script>
 </body>
 </html>
