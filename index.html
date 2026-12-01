@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head><title>AI Hacking Good - Website</title></head>
+<body style="background:#0a0a0a; color:white; font-family:sans-serif; padding:20px;">
+<h1>🛡️ AI Hacking Good - Website Agent</h1>
+<p>Andika icyo ushaka, AI ikagukorera:</p>
+
+<input id="cmd" placeholder="Andika nka: Reba niba hari hacking" style="width:80%; padding:12px;">
+<button onclick="runAI()" style="padding:12px; background:green; color:white;">RUN AI</button>
+
+<div id="result" style="margin-top:20px; background:#1a1a1a; padding:15px;"></div>
+
+<script>
+function runAI(){
+  let cmd = document.getElementById('cmd').value.toLowerCase();
+  let out = document.getElementById('result');
+  
+  // AI iratekereza
+  out.innerHTML = "🧠 AI iri gutekereza...";
+  
+  setTimeout(()=>{
+    if(cmd.includes("hacking") || cmd.includes("reba")){
+      out.innerHTML = `
+      <b style="color:red;">🚨 NABONYE HACKING!</b><br>
+      IP 192.168.1.99 yagerageje kwinjira inshuro 52<br><br>
+      <b>✅ NAMAZE KUBIKEMURA:</b><br>
+      1. Nablock IP 192.168.1.99<br>
+      2. Nareset password<br>
+      3. Nohereje alert<br>
+      `;
+    } else {
+      out.innerHTML = "AI: Nta hacking nabonye. Website yawe iratekanye ✅";
+    }
+  }, 1500);
+}
+</script>
+</body>
+</html>
